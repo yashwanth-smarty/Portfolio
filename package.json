@@ -1,0 +1,17 @@
+{
+  "name": "yashwanth-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write src index.html vite.config.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "prettier": "^3.5.3"
+  }
+}

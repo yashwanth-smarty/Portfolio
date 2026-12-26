@@ -1,0 +1,136 @@
+#lab {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--cream);
+  padding: clamp(12px, 2vw, 26px);
+  margin: 28px 0 18px;
+  font: 16px/1.5 var(--b);
+}
+#lab * {
+  box-sizing: border-box;
+}
+#lab .cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#lab small {
+  color: var(--red);
+  font-size: 14px;
+}
+#lab .tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 22px;
+}
+#lab button {
+  font: 600 15px var(--b);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+}
+#lab button:hover,
+#lab button:focus-visible {
+  color: var(--red);
+  border-color: var(--red);
+}
+#lab .tiles button {
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+}
+#lab .tiles img,
+#lab svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#lab .viewport {
+  flex: none;
+}
+#lab .viewport svg {
+  max-height: 440px;
+  margin: auto;
+}
+#lab .tiles span {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+#lab .tiles img {
+  transition: transform 0.4s;
+}
+#lab .tiles button:hover img {
+  transform: scale(1.035);
+  will-change: transform;
+}
+#lab h4 {
+  font: 700 clamp(22px, 3vw, 32px) var(--d);
+  margin: 18px 0 6px;
+}
+#lab p {
+  margin: 0 0 18px;
+}
+#lab .viewport {
+  contain: paint;
+  overflow: auto;
+  border: 1px solid var(--line);
+}
+#lab .viewport svg {
+  min-width: 820px;
+}
+#lab .icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 9px;
+}
+#lab progress {
+  width: 100%;
+  height: 4px;
+  display: block;
+  accent-color: var(--red);
+  margin: 0 0 12px;
+}
+#lab .controls {
+  display: flex;
+  gap: 6px;
+}
+#lab .status {
+  flex: 1;
+  min-width: 175px;
+}
+#lab .hint {
+  font-size: 13px;
+  display: none;
+}
+@media (max-width: 880px) {
+  #lab .hint {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  #lab .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #lab .tiles span {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+@media (max-width: 430px) {
+  #lab .tiles {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lab .tiles button:hover img {
+    transform: none;
+  }
+}
