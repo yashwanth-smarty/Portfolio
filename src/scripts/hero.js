@@ -1,152 +1,118 @@
 export function initHero() {
-  const palette = getComputedStyle(document.documentElement)
-  const AC = palette.getPropertyValue('--red').trim(),
-    CR = palette.getPropertyValue('--cream').trim()
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const canvas = document.getElementById('c0')
+  const title = canvas.parentElement
+  const lines = [...title.querySelectorAll('span')]
+  const field = document.querySelector('.field')
+  const photo = field.parentElement
+  const context = field.getContext('2d')
+  const dots = Array.from({ length: 620 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    size: Math.random() * 1.8 + 0.6,
+  }))
+  let pointer
+  let frame = 0
+  function renderField() {
+    frame = 0
+    const width = field.clientWidth
+    const height = field.clientHeight
+    const ratio = Math.min(devicePixelRatio, 2)
+    if (field.width !== Math.round(width * ratio) || field.height !== Math.round(height * ratio)) {
+      field.width = Math.round(width * ratio)
+      field.height = Math.round(height * ratio)
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0)
+    context.clearRect(0, 0, width, height)
+    context.fillStyle = getComputedStyle(photo).getPropertyValue('--accent')
+    for (const dot of dots) {
+      const x = dot.x * width
+      const y = dot.y * height
+      const dx = pointer ? x - pointer.x : 0
+      const dy = pointer ? y - pointer.y : 0
+      const strength = pointer ? Math.max(0, 1 - Math.hypot(dx, dy) / 108) : 0
+      context.globalAlpha = Math.min(1, 0.22 * dot.size + strength)
+      context.fillRect(x + dx * strength, y + dy * strength, dot.size, dot.size)
+    }
+  }
+  function queueField() {
+    if (!frame) frame = requestAnimationFrame(renderField)
+  }
+  photo.addEventListener('pointermove', (event) => {
+    if (reduced.matches) return
+    const bounds = field.getBoundingClientRect()
+    pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
+    queueField()
+  })
+  photo.addEventListener('pointerleave', () => {
+    pointer = null
+    queueField()
+  })
+  new ResizeObserver(queueField).observe(field)
+  window.addEventListener('themechange', queueField)
+  if (reduced.matches || scrollY > innerHeight) return
 
-  const cv = document.getElementById('c0'),
-    g = cv.getContext('2d')
-  let W,
-    H,
-    P = [],
-    start = null,
-    px = -999,
-    py = -999,
-    seen = true,
-    prev = 0,
-    rest = false,
-    at = ''
-  function build() {
-    const r = cv.getBoundingClientRect(),
-      d = Math.min(devicePixelRatio || 1, 2)
-    W = Math.round(r.width)
-    H = Math.round(r.height)
-    if (!W || !H) {
-      P = []
-      rest = true
+  // Sample the rendered heading at its real line breaks, then fade into the same HTML.
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+  if (!ctx) return
+  const bounds = canvas.getBoundingClientRect()
+  canvas.width = Math.round(bounds.width)
+  canvas.height = Math.round(bounds.height)
+  const style = getComputedStyle(title)
+  const size = parseFloat(style.fontSize)
+  ctx.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily
+  ctx.letterSpacing = style.letterSpacing
+  for (const line of lines) {
+    const box = line.getBoundingClientRect()
+    const metrics = ctx.measureText(line.textContent)
+    const baseline =
+      (box.height + metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2
+    ctx.fillText(line.textContent, box.left - bounds.left, box.top - bounds.top + baseline)
+  }
+  const { width, height } = canvas
+  if (!width || !height) return
+  const mask = ctx.getImageData(0, 0, width, height).data
+  const spacing = Math.max(2, Math.round(size / 22))
+  const particles = []
+  for (let y = 0; y < height; y += spacing) {
+    for (let x = 0; x < width; x += spacing) {
+      if (mask[(y * width + x) * 4 + 3] > 120) {
+        particles.push({
+          x,
+          y,
+          dx: (Math.random() - 0.5) * width,
+          dy: (Math.random() - 0.5) * height,
+          delay: (x / width) * 0.25 + Math.random() * 0.15,
+        })
+      }
+    }
+  }
+  ctx.clearRect(0, 0, width, height)
+  if (!particles.length) return
+  for (const line of lines) line.style.opacity = 0
+  const start = performance.now()
+  function assemble(time) {
+    const progress = Math.max(0, Math.min(1, (time - start) / 1620))
+    if (progress >= 1 || reduced.matches || canvas.clientWidth !== width) {
+      for (const line of lines) line.style.removeProperty('opacity')
+      canvas.hidden = true
       return
     }
-    cv.width = W * d
-    cv.height = H * d
-    g.setTransform(d, 0, 0, d, 0, 0)
-    const o = document.createElement('canvas')
-    o.width = W
-    o.height = H
-    const c = o.getContext('2d', { willReadFrequently: true })
-    const narrow = W < 700,
-      words = ['YASHWANTH', 'THOTA'],
-      max = Math.min(W, 1160) - 40,
-      left = (W - max) / 2
-    c.font = '700 100px "Bricolage Grotesque",Arial,sans-serif'
-    const f = Math.min((100 * max) / c.measureText(words[0]).width, H * 0.44)
-    c.font = '700 ' + f + 'px "Bricolage Grotesque",Arial,sans-serif'
-    c.textBaseline = 'middle'
-    c.fillText(words[0], left, H / 2 - f * 0.45)
-    c.fillText(words[1], left, H / 2 + f * 0.45)
-    const data = c.getImageData(0, 0, W, H).data,
-      s = narrow ? 4 : 7,
-      t = []
-    for (let y = s >> 1; y < H; y += s)
-      for (let x = s >> 1; x < W; x += s) if (data[(y * W + x) * 4 + 3] > 128) t.push([x, y])
-    t.sort((a, b) => a[0] - b[0])
-    const cols = Math.ceil(Math.sqrt((t.length * W) / H)),
-      rows = Math.ceil(t.length / cols)
-    rest = false
-    P = t.map(([x, y], i) => ({
-      tx: x,
-      ty: y,
-      gx: ((Math.floor(i / rows) + 0.5) * W) / cols,
-      gy: (((i % rows) + 0.5) * H) / rows,
-      x: null,
-      y: 0,
-      s: s - 1.6,
-    }))
-  }
-  function draw(now) {
-    if (start === null) start = now
-    const t = calm ? 9 : (now - start) / 1000,
-      scan = ((t - 0.9) / 1.8) * W
-    const f = Math.min(3, Math.max(0.25, (now - prev) / 16.7 || 1))
-    prev = now
-    if (rest && at === px + ',' + py) return
-    at = px + ',' + py
-    rest = t > 3.2
-    g.clearRect(0, 0, W, H)
-    for (const q of P) {
-      const done = q.gx < scan
-      let x = done ? q.tx : q.gx,
-        y = done ? q.ty : q.gy
-      const dx = q.tx - px,
-        dy = q.ty - py,
-        dist = Math.hypot(dx, dy)
-      if (!calm && done && dist < 80) {
-        const k = ((80 - dist) * 0.7) / (dist || 1)
-        x += dx * k
-        y += dy * k
-      }
-      if (q.x === null) {
-        q.x = calm ? x : q.gx
-        q.y = calm ? y : q.gy
-      }
-      const e = calm ? 1 : 1 - Math.pow(0.89, f)
-      q.x += (x - q.x) * e
-      q.y += (y - q.y) * e
-      if (Math.abs(x - q.x) > 0.1 || Math.abs(y - q.y) > 0.1) rest = false
-      const edge = Math.abs(q.gx - scan) < 60 && t < 3
-      g.fillStyle = edge || dist < 80 ? AC : CR
-      g.globalAlpha = done || edge ? 1 : 0.22
-      g.fillRect(q.x - q.s / 2, q.y - q.s / 2, q.s, q.s)
+    const reveal = Math.max(0, (progress - 0.64) / 0.36)
+    for (const line of lines) line.style.opacity = reveal
+    ctx.clearRect(0, 0, width, height)
+    ctx.globalAlpha = 1 - reveal
+    ctx.fillStyle = getComputedStyle(title).color
+    for (const dot of particles) {
+      const distance = (1 - Math.min(1, Math.max(0, (progress - dot.delay) / 0.46))) ** 3
+      ctx.fillRect(
+        dot.x + distance * dot.dx,
+        dot.y + distance * dot.dy,
+        spacing * 0.8,
+        spacing * 0.8,
+      )
     }
-    g.globalAlpha = 1
-    if (scan > 0 && scan < W) {
-      g.fillStyle = AC
-      g.fillRect(scan, 0, 2, H)
-    }
+    requestAnimationFrame(assemble)
   }
-  let pending = 0
-  function run() {
-    if (!pending && seen && !document.hidden)
-      pending = requestAnimationFrame((t) => {
-        pending = 0
-        draw(t)
-        if (!rest) run()
-      })
-  }
-  cv.addEventListener('pointermove', (e) => {
-    if (calm) return
-    const r = cv.getBoundingClientRect()
-    px = e.clientX - r.left
-    py = e.clientY - r.top
-    run()
-  })
-  for (const n of ['pointerleave', 'pointerup', 'pointercancel'])
-    cv.addEventListener(n, () => {
-      px = py = -999
-      run()
-    })
-  document.getElementById('replay').onclick = () => {
-    start = null
-    rest = false
-    P.forEach((q) => (q.x = null))
-    run()
-  }
-  const go = () => {
-    build()
-    run()
-    new ResizeObserver(() => {
-      if (cv.clientWidth !== W || cv.clientHeight !== H) {
-        build()
-        run()
-      }
-    }).observe(cv)
-    new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting
-      run()
-    }).observe(cv)
-    document.addEventListener('visibilitychange', run)
-  }
-  Promise.race([
-    document.fonts.load('700 100px "Bricolage Grotesque"'),
-    new Promise((r) => setTimeout(r, 1200)),
-  ]).then(go, go)
+  requestAnimationFrame(assemble)
 }

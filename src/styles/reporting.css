@@ -85,14 +85,9 @@
   #run h4 {
     min-height: 2.4em;
   }
-  #run .chapters span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
   #run .chapters button {
-    height: 36px;
+    font-size: clamp(11px, 3.4vw, 14px);
+    min-height: 44px;
+    overflow-wrap: anywhere;
   }
 }

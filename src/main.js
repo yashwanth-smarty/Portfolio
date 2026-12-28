@@ -1,17 +1,14 @@
-import { initTracker } from './scripts/tracker.js'
-import { initCad } from './scripts/cad.js'
-import { initReporting } from './scripts/reporting.js'
-import { initMethod } from './scripts/method.js'
+import { initNavigation, initSections } from './scripts/page.js'
+import { initProjects } from './scripts/projects.js'
 import { initContact } from './scripts/contact.js'
 import { initHero } from './scripts/hero.js'
 import { initPortrait } from './scripts/portrait.js'
 import { initHello } from './scripts/hello.js'
 
-initTracker()
-initCad()
-initReporting()
-initMethod()
+initNavigation()
 initContact()
+initSections()
+initProjects()
 initHero()
 initPortrait()
 initHello()

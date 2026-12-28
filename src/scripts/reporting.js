@@ -233,7 +233,13 @@ export function initReporting() {
     ch = n
     h.textContent = CH[n][1]
     desc.textContent = CH[n][2]
-    cv.setAttribute('aria-label', CH[n][1] + '. ' + CH[n][2])
+    const figures = [
+      N + ' sample attendance records.',
+      N - LATE.length + ' on time, ' + LATE.length + ' late.',
+      LATE.length + ' late notices.',
+      'Overtime by employee, in hours: ' + OT.join(', ') + '.',
+    ]
+    cv.setAttribute('aria-label', CH[n][1] + '. ' + figures[n])
     ;[...bar.children].forEach((b, i) => b.setAttribute('aria-current', i === n))
   }
   function frame(now) {

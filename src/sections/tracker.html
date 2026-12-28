@@ -1,37 +1,131 @@
-<article class="proj" id="tracker">
-  <p class="tag">Web application · Used daily by 50+ employees</p>
-  <h3>Project Tracker</h3>
-  <p class="big-p">
-    Who’s working on each task, what’s waiting for review and what’s ready for delivery?
-  </p>
-  <dl class="story">
-    <div>
-      <dt>Challenge</dt>
-      <dd>Task updates were scattered across Excel, Smartsheet and manual reports.</dd>
+<article class="project rv" id="tracker">
+  <div class="preview">
+    <div class="dashboard" aria-hidden="true">
+      <div class="dashboard-bar"><b>Project Tracker</b><span>Sample data</span></div>
+      <strong>Daily overview</strong>
+      <div class="totals">
+        <span>Projects<b>4</b></span
+        ><span>In hand<b>34</b></span
+        ><span>Delivered<b>50</b></span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Project</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Layout</td>
+            <td>Riverside</td>
+            <td>In progress</td>
+          </tr>
+          <tr>
+            <td>Profile</td>
+            <td>Westfield</td>
+            <td>In review</td>
+          </tr>
+          <tr>
+            <td>Plan set</td>
+            <td>Northgate</td>
+            <td>Delivered</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <div>
-      <dt>What I built</dt>
-      <dd>
-        Managers defined the requirements. I designed and built the application and database
-        independently, then deployed both on the office network.
-      </dd>
-    </div>
-    <div>
-      <dt>Result</dt>
-      <dd>
-        Teams can check workloads, review status and client approvals in one place. I continue to
-        support the application.
-      </dd>
-    </div>
-  </dl>
-  <details class="lesson">
-    <summary>What I learned</summary>
+  </div>
+  <div class="project-copy">
+    <p class="category">Full-Stack Web Application</p>
+    <h3>Project Tracker</h3>
     <p>
-      As workflows changed, I redesigned the application around the stages each task goes through.
-      That made it easier to plan changes with managers.
+      A central place for engineering teams to assign work, check workloads, coordinate reviews and
+      track deliveries.
     </p>
-  </details>
-  <p class="stack">React · Python · Flask · PostgreSQL · REST APIs · Role-based access</p>
+    <strong>50+ daily users</strong>
 
-  <div id="pt"></div>
+    <ul class="tags">
+      <li>React</li>
+      <li>Python</li>
+      <li>Flask</li>
+      <li>PostgreSQL</li>
+    </ul>
+    <div class="actions">
+      <button type="button" class="button" aria-haspopup="dialog" aria-controls="tracker-details">
+        Explore Project ↗
+      </button>
+      <button
+        type="button"
+        class="button secondary"
+        aria-haspopup="dialog"
+        aria-controls="tracker-demo"
+      >
+        Interactive Demo
+      </button>
+    </div>
+  </div>
+  <dialog id="tracker-details" aria-labelledby="tracker-title">
+    <header>
+      <h3 id="tracker-title">Project Tracker</h3>
+      <button type="button" class="close" aria-label="Close project">×</button>
+    </header>
+    <div class="case-study">
+      <p>
+        A central place for engineering teams to assign work, check workloads, coordinate reviews
+        and track deliveries.
+      </p>
+      <dl>
+        <div>
+          <dt>The problem</dt>
+          <dd>
+            Task updates were scattered across Excel, Smartsheet and manual reports. Managers needed
+            to see who owned each task and what was waiting for review.
+          </dd>
+        </div>
+        <div>
+          <dt>My role</dt>
+          <dd>
+            Managers defined the requirements. I independently designed and built the application
+            and database, deployed them on the office network and continue to support the team.
+          </dd>
+        </div>
+        <div>
+          <dt>Technical approach</dt>
+          <dd>
+            I connected the React dashboard to PostgreSQL through a Flask REST API. Role-based
+            access gives managers, team leads and employees different views of the same work.
+          </dd>
+        </div>
+        <div>
+          <dt>Design decision</dt>
+          <dd>
+            When workflows changed, I reorganized the application around task stages so the team
+            could track handoffs from assignment through review and approval.
+          </dd>
+        </div>
+        <div>
+          <dt>Results</dt>
+          <dd>
+            More than 50 employees use the tracker daily to check workloads, review status and
+            client approvals in one place.
+          </dd>
+        </div>
+      </dl>
+
+      <ul class="tags">
+        <li>React</li>
+        <li>Python</li>
+        <li>Flask</li>
+        <li>PostgreSQL</li>
+      </ul>
+    </div>
+  </dialog>
+  <dialog id="tracker-demo" class="demo" aria-labelledby="tracker-demo-title">
+    <header>
+      <h3 id="tracker-demo-title">Project Tracker · Demo</h3>
+      <button type="button" class="close" aria-label="Close demo">×</button>
+    </header>
+    <div id="pt"></div>
+  </dialog>
 </article>

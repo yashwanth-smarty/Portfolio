@@ -521,30 +521,6 @@ export function initCad() {
     icon('prev', 'Previous tool', 'M15 5l-7 7 7 7') +
     icon('next', 'Next tool', 'M9 5l7 7-7 7') +
     '</div></div><small class="hint">Swipe across the drawing for details.</small>'
-  function reserve() {
-    const probe = lab.cloneNode(false)
-    probe.style.cssText =
-      'position:absolute;visibility:hidden;margin:0;box-sizing:border-box;width:' +
-      lab.offsetWidth +
-      'px'
-    lab.after(probe)
-    let max = 0
-    const blank = '<svg viewBox="0 0 1120 570"></svg>'
-    probe.style.display = 'block'
-    probe.innerHTML = seq(6, (k) => '<div style="display:flow-root">' + detail(k, blank) + '</div>')
-    max =
-      Math.max(...Array.from(probe.children, (v) => v.offsetHeight)) +
-      2 * parseFloat(getComputedStyle(probe).paddingTop)
-    probe.remove()
-    lab.style.boxSizing = 'border-box'
-  }
-  let wide = 0
-  new ResizeObserver(() => {
-    if (lab.offsetWidth !== wide) {
-      wide = lab.offsetWidth
-      reserve()
-    }
-  }).observe(lab)
   function open(k) {
     cancelAnimationFrame(frame)
     index = k
@@ -564,7 +540,7 @@ export function initCad() {
         frame = 0
         if (previousTime) elapsed += Math.min(64, Math.max(0, t - previousTime))
         previousTime = t
-        const p = Math.min(1, elapsed / 6000)
+        const p = reduced ? 1 : Math.min(1, elapsed / 6000)
         progress.value = p
         nodes.forEach((node, j) => {
           const [a, d, type] = events[j]

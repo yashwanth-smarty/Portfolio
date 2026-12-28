@@ -1,11 +1,11 @@
 export function initTracker() {
-  const el = document.getElementById('pt'),
-    calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+  const el = document.getElementById('pt')
+  const dialog = el.closest('dialog')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let role = 0,
     page = 0,
     group = 0,
-    timer,
-    observer
+    timer
   const roles = ['Management', 'Team lead', 'Employee'],
     pages = [
       ['Dashboard', 'Master dashboard', 'Team status', 'Reports'],
@@ -249,46 +249,18 @@ export function initTracker() {
   const draw = () => {
     el.innerHTML = screen()
   }
-  function reserve() {
-    const probe = el.cloneNode(false),
-      keep = [role, page, group]
-    probe.style.cssText =
-      'position:absolute;visibility:hidden;margin:0;box-sizing:border-box;width:' +
-      el.offsetWidth +
-      'px'
-    el.after(probe)
-    let max = 0
-    const samples = []
-    views.forEach((list, r) =>
-      list.forEach((_, p) => {
-        role = r
-        page = p
-        group = 0
-        samples.push('<div style="display:flow-root">' + screen() + '</div>')
-      }),
-    )
-    probe.innerHTML = samples.join('')
-    max =
-      Math.max(...Array.from(probe.children, (v) => v.offsetHeight)) +
-      2 * parseFloat(getComputedStyle(probe).paddingTop)
-    probe.remove()
-    ;[role, page, group] = keep
-    el.style.boxSizing = 'border-box'
-  }
-  let wide = 0
-  new ResizeObserver(() => {
-    if (el.offsetWidth !== wide) {
-      wide = el.offsetWidth
-      reserve()
-    }
-  }).observe(el)
   function merge() {
-    clearTimeout(timer)
-    observer?.disconnect()
+    if (reducedMotion.matches) return
     el.querySelector('.source')?.parentElement.classList.add('merge')
-    timer = setTimeout(draw, calm ? 0 : 650)
+    timer = setTimeout(() => {
+      const focused = el.contains(document.activeElement)
+      draw()
+      if (focused) el.querySelector('[data-id="r0"]').focus({ preventScroll: true })
+    }, 650)
   }
   function intro() {
+    clearTimeout(timer)
+    role = page = group = 0
     el.innerHTML =
       '<div class="line"><b>Before Project Tracker</b>' +
       button('skip', 'Explore dashboard →') +
@@ -305,25 +277,17 @@ export function initTracker() {
         )
         .join('') +
       '</div></div></div>'
-    if (!calm) {
-      observer = new IntersectionObserver(
-        ([e]) => {
-          clearTimeout(timer)
-          if (e.isIntersecting) timer = setTimeout(merge, 2400)
-        },
-        { threshold: 0.18 },
-      )
-      observer.observe(el)
-    }
+    if (!reducedMotion.matches) timer = setTimeout(merge, 2400)
   }
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) clearTimeout(timer)
+  })
   el.onclick = (e) => {
     const b = e.target.closest('button')
     if (!b) return
     clearTimeout(timer)
-    observer?.disconnect()
     let id = b.dataset.id
     if (id === 'replay') {
-      role = page = group = 0
       intro()
       id = 'skip'
     } else {
@@ -345,6 +309,5 @@ export function initTracker() {
     }
     el.querySelector('[data-id="' + id + '"]')?.focus({ preventScroll: true })
   }
-  if (calm) draw()
-  else intro()
+  return intro
 }

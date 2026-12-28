@@ -4,28 +4,43 @@ export function initContact() {
     status = el('status'),
     send = el('send'),
     mail = el('mail'),
-    copy = el('copyEmail')
-  const TO = document.querySelector('.email a').textContent.trim(),
-    local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)
+    copy = el('copyEmail'),
+    copyIcon = copy.querySelector('use'),
+    copyStatus = el('copyStatus')
+  const address = document.querySelector('.email a')
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
+  const endpoint = new URL(form.action)
+  if (!accessKey) endpoint.pathname = '/ajax' + endpoint.pathname
   let timer
   copy.onclick = async () => {
+    clearTimeout(timer)
+    copyIcon.setAttribute('href', '#copy')
+    copyStatus.textContent = ''
     try {
-      await navigator.clipboard.writeText(TO)
-      copy.textContent = 'Copied'
+      await navigator.clipboard.writeText(address.textContent.trim())
+      copyIcon.setAttribute('href', '#copied')
+      copy.setAttribute('aria-label', 'Email address copied')
     } catch {
       const range = document.createRange()
-      range.selectNodeContents(copy.previousElementSibling)
+      range.selectNodeContents(address)
       const sel = getSelection()
       sel.removeAllRanges()
       sel.addRange(range)
-      copy.textContent = 'Selected'
+      copyStatus.textContent = 'Email selected. Use your device’s Copy command.'
+    } finally {
+      timer = setTimeout(() => {
+        copyIcon.setAttribute('href', '#copy')
+        copy.setAttribute('aria-label', 'Copy email address')
+        copyStatus.textContent = ''
+      }, 2200)
     }
-    clearTimeout(timer)
-    timer = setTimeout(() => (copy.textContent = 'Copy'), 1800)
   }
-  if (local) {
-    send.textContent = 'Prepare email →'
-    el('formNote').textContent = 'Local preview. Prepare a draft, then send it from your email app.'
+  for (const service of document.querySelectorAll('.services a')) {
+    service.addEventListener('click', () => {
+      if (send.disabled) return
+      form.elements.subject.value = service.querySelector('h3').textContent
+      form.elements.subject.dispatchEvent(new Event('input', { bubbles: true }))
+    })
   }
   form.addEventListener('input', (e) => {
     e.target.setCustomValidity('')
@@ -35,50 +50,59 @@ export function initContact() {
   form.onsubmit = async (e) => {
     e.preventDefault()
     if (send.disabled) return
-    const data = Object.fromEntries(new FormData(form))
-    if (data._honey) return
-    for (const k of ['name', 'email', 'message']) {
-      data[k] = data[k].trim()
-      if (!data[k]) {
+    const data = new FormData(form)
+    if (data.get('_honey')) return
+    for (const k of ['name', 'email', 'subject', 'message']) {
+      const value = data.get(k).trim()
+      if (!value) {
         form.elements[k].setCustomValidity('Please fill in this field.')
         form.elements[k].reportValidity()
         return
       }
+      data.set(k, value)
     }
-    const subject = 'Portfolio message from ' + data.name
+    const subject = data.get('subject')
     mail.href =
-      'mailto:' +
-      TO +
+      address.href +
       '?subject=' +
       encodeURIComponent(subject) +
       '&body=' +
-      encodeURIComponent(data.message + '\n\n' + data.name + '\n' + data.email)
-    if (local) {
-      status.textContent = 'Your draft is ready. Nothing has been sent.'
-      mail.hidden = false
-      return
-    }
+      encodeURIComponent(data.get('message') + '\n\n' + data.get('name') + '\n' + data.get('email'))
     send.disabled = true
     mail.hidden = true
     status.textContent = 'Sending…'
-    const controller = new AbortController(),
-      timeout = setTimeout(() => controller.abort(), 15000)
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 20000)
     const controls = [...form.querySelectorAll('input,textarea')]
     controls.forEach((x) => (x.readOnly = true))
     try {
-      const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+      if (accessKey) {
+        data.delete('_honey')
+        data.set('access_key', accessKey)
+      } else {
+        data.set('_subject', subject)
+        data.set('_template', 'table')
+      }
+      const res = await fetch(accessKey ? 'https://api.web3forms.com/submit' : endpoint, {
         method: 'POST',
         signal: controller.signal,
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, _subject: subject, _template: 'table' }),
+        headers: { Accept: 'application/json' },
+        body: data,
       })
       const reply = await res.json()
+      if (/activat|confirm your email/i.test(reply.message ?? '')) {
+        status.textContent =
+          'The contact form is awaiting activation. Please send your message by email.'
+        mail.hidden = false
+        return
+      }
       if (!res.ok || String(reply.success) !== 'true') throw Error()
       form.reset()
       status.textContent = 'Thank you. Your message was submitted.'
       dispatchEvent(new Event('sent'))
     } catch {
-      status.textContent = 'Submission could not be confirmed. Your message is still here.'
+      status.textContent =
+        'Delivery is unconfirmed. Open your email app below to send the saved message.'
       mail.hidden = false
     } finally {
       clearTimeout(timeout)

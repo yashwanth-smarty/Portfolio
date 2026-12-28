@@ -11,17 +11,14 @@ export function initHello() {
   let flash = -5000
   let W,
     H,
-    mode = 'b',
-    from,
+    color,
     to,
     start = 0,
     frame = 0,
-    hover = -5000,
     px = -500,
     py = -500,
     spread = 0,
-    visible = false,
-    manual = false
+    visible = false
   const count = 2200,
     cl = (x) => Math.max(0, Math.min(1, x)),
     ease = (x) => cl(x) ** 2 * (3 - 2 * cl(x)),
@@ -58,10 +55,7 @@ export function initHello() {
           minY = Math.min(minY, y)
           maxY = Math.max(maxY, y)
         }
-    const scale = Math.min(
-      (W * (mode === 'f' ? 0.79 : 0.94)) / (maxX - minX + step),
-      (H * 0.83) / (maxY - minY + step),
-    )
+    const scale = Math.min((W * 0.94) / (maxX - minX + step), (H * 0.83) / (maxY - minY + step))
     return Array.from({ length: count }, (_, i) => {
       const [x, y] = pts[Math.floor((i * pts.length) / count)]
       return [
@@ -72,13 +66,14 @@ export function initHello() {
     })
   }
   function size() {
+    if (!visible) return
+    color = getComputedStyle(section).getPropertyValue('--accent')
     W = cv.clientWidth
     H = cv.clientHeight
     const d = Math.min(devicePixelRatio, 2)
     if (cv.width !== Math.floor(W * d)) cv.width = W * d
     if (cv.height !== Math.floor(H * d)) cv.height = H * d
     g.setTransform(d, 0, 0, d, 0, 0)
-    from = word('YASHWANTH')
     to = word('HELLO')
     if (visible) {
       cancelAnimationFrame(frame)
@@ -90,44 +85,22 @@ export function initHello() {
   }
   function draw(t) {
     frame = 0
-    const full = mode === 'd' || mode === 'f',
-      r = section.getBoundingClientRect(),
-      age = t - start
-    const scroll = cl((innerHeight * 0.92 - r.top) / (innerHeight * 0.82))
-    const progress = reduced ? 1 : full && !manual ? scroll : cl(age / (full ? 2250 : 1450))
-    const active = mode === 'b' || mode === 'f'
+    const age = t - start
+    const progress = reduced ? 1 : cl(age / 1450)
     g.clearRect(0, 0, W, H)
-    const wave = (t - Math.max(flash, hover)) / 950
+    const highlight = getComputedStyle(section).color
+    const wave = (t - flash) / 950
     for (let i = 0; i < count; i++) {
       const [tx, ty, sz] = to[i],
         a = rnd(i + 9),
         b = rnd(i + 600),
         c = rnd(i + 950)
-      let x = tx,
-        y = ty,
-        s = sz
-      if (full) {
-        const u = ease(progress / 0.25),
-          v = ease((progress - 0.34 - a * 0.08) / 0.56)
-        x = lerp(lerp(W * b, from[i][0], u), tx, v) + Math.sin(v * Math.PI) * (a - 0.5) * W * 0.14
-        y = lerp(lerp(H * c, from[i][1], u), ty, v) + Math.sin(v * Math.PI) * (b - 0.5) * H * 0.65
-        s = lerp(from[i][2], sz, v)
-      } else {
-        const u = ease((progress - a * 0.21) / 0.79)
-        if (mode === 'c') {
-          x = tx - (1 - u) * W * (1 - (tx / W) * 0.45)
-          y = ty
-        } else if (mode === 'e') {
-          y = ty + (1 - u) * H * 0.6
-          x = tx
-        } else {
-          x = lerp(W * b, tx, u)
-          y = lerp(H * c, ty, u)
-        }
-        s *= 0.4 + 0.6 * u
-      }
+      const u = ease((progress - a * 0.21) / 0.79)
+      let x = lerp(W * b, tx, u)
+      let y = lerp(H * c, ty, u)
+      const s = sz * (0.4 + 0.6 * u)
       const lit = !reduced && Math.abs(wave * 1.4 - 0.2 - x / W) < 0.085
-      if (active && !reduced && spread > 0.005) {
+      if (!reduced && spread > 0.005) {
         const dx = x - px,
           dy = y - py,
           dist = Math.hypot(dx, dy) || 1,
@@ -135,13 +108,14 @@ export function initHello() {
         x += (dx / dist) * f
         y += (dy / dist) * f
       }
-      g.fillStyle = lit ? '#edf3ff' : '#739fff'
+      g.fillStyle = lit ? highlight : color
       g.globalAlpha = 0.28 + 0.72 * cl(progress * 4)
       g.fillRect(x - s / 2, y - s / 2, s, s)
     }
-    if (!reduced && (age < 2300 || wave < 1 || (spread > 0.005 && px < 0))) run()
+    if (!reduced && (age < 1450 || wave < 1)) run()
   }
   cv.onpointermove = (e) => {
+    if (reduced) return
     const r = cv.getBoundingClientRect()
     px = e.clientX - r.left
     py = e.clientY - r.top
@@ -156,38 +130,17 @@ export function initHello() {
     flash = performance.now()
     run()
   })
-  function play() {
-    start = performance.now()
-    run()
-  }
-  new IntersectionObserver(
-    ([e]) => {
-      visible = e.isIntersecting
-      if (visible) {
-        size()
-        play()
-      }
-    },
-    { threshold: 0 },
-  ).observe(section)
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (visible) {
+      start = performance.now()
+      size()
+    } else {
+      cancelAnimationFrame(frame)
+      frame = 0
+    }
+  }).observe(section)
   new ResizeObserver(size).observe(cv)
   document.fonts.ready.then(size)
-  size()
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('seen')
-            io.unobserve(e.target)
-          }
-        }),
-      { threshold: 0.2 },
-    )
-    document.querySelectorAll('.rv').forEach((el, i) => {
-      el.classList.add('wait')
-      el.style.transitionDelay = (i % 4) * 110 + 'ms'
-      io.observe(el)
-    })
-  }
+  window.addEventListener('themechange', size)
 }

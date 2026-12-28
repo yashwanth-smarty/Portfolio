@@ -1,44 +1,103 @@
-<article class="proj" id="cad">
-  <p class="tag">20+ tools inside AutoCAD · Used by 40+ engineers</p>
-  <h3>Engineering Automation Suite</h3>
-  <p class="big-p">
-    Engineers can generate drawings from measurements and catch errors before submitting plans.
-  </p>
-  <dl class="story">
-    <div>
-      <dt>Challenge</dt>
-      <dd>Drawing, labelling and checking plans by hand took hours of engineering time.</dd>
-    </div>
-    <div>
-      <dt>What I built</dt>
-      <dd>
-        I built AutoCAD commands for drawing production, quality checks and reporting, then refined
-        them with engineers using real plans.
-      </dd>
-    </div>
-    <div>
-      <dt>Result</dt>
-      <dd>
-        One recurring drafting task now takes about 30 minutes instead of two hours, including final
-        checks and adjustments.
-      </dd>
-    </div>
-  </dl>
-  <details class="lesson">
-    <summary>What I learned</summary>
+<article class="project rv" id="cad">
+  <div class="preview">
+    <img class="drawing" alt="Sample AutoCAD drawing showing a fiber route and crossing" />
+  </div>
+  <div class="project-copy">
+    <p class="category">CAD &amp; GIS Automation</p>
+    <h3>Engineering Automation Suite</h3>
     <p>
-      A command that works on one drawing can fail on another. Testing different layouts led to
-      clearer controls, input checks and warnings.
+      Custom AutoCAD and QGIS tools that automate repetitive drafting tasks, streamline drawing
+      production and simplify quality checks.
     </p>
-  </details>
-  <p class="stack">C# · .NET · AutoCAD .NET API · AutoLISP</p>
-
-  <div id="lab"></div>
-  <details>
-    <summary>More tools in the suite</summary>
-    <p>
-      Batch layouts, viewport alignment, sheet numbering, dimension placement, path segmentation,
-      coordinate extraction and quantity reports.
-    </p>
-  </details>
+    <strong>20+ AutoCAD tools · 40+ engineers</strong>
+    <p>About 75% less time on a recurring fiber drafting task, from two hours to 30 minutes.</p>
+    <ul class="tags">
+      <li>C#</li>
+      <li>.NET</li>
+      <li>AutoCAD API</li>
+      <li>QGIS API</li>
+    </ul>
+    <div class="actions">
+      <button type="button" class="button" aria-haspopup="dialog" aria-controls="cad-details">
+        Explore Project ↗
+      </button>
+      <button
+        type="button"
+        class="button secondary"
+        aria-haspopup="dialog"
+        aria-controls="cad-demo"
+      >
+        Interactive Demo
+      </button>
+    </div>
+  </div>
+  <dialog id="cad-details" aria-labelledby="cad-title">
+    <header>
+      <h3 id="cad-title">Engineering Automation Suite</h3>
+      <button type="button" class="close" aria-label="Close project">×</button>
+    </header>
+    <div class="case-study">
+      <p>
+        Custom AutoCAD and QGIS tools that automate repetitive drafting tasks, streamline drawing
+        production and simplify quality checks.
+      </p>
+      <dl>
+        <div>
+          <dt>The problem</dt>
+          <dd>
+            Drawing, labelling and checking plans by hand took hours. One recurring fiber drafting
+            task took about two hours, including final checks.
+          </dd>
+        </div>
+        <div>
+          <dt>My role</dt>
+          <dd>
+            I built and refined AutoCAD commands with engineers using real plans. I also developed
+            custom QGIS tools for specific projects.
+          </dd>
+        </div>
+        <div>
+          <dt>Technical approach</dt>
+          <dd>
+            I used the AutoCAD .NET API to generate drawings from measurements, check drawing
+            standards and extract quantities for reports.
+          </dd>
+        </div>
+        <div>
+          <dt>Design decision</dt>
+          <dd>
+            A command that worked on one drawing could fail on another. Testing different layouts
+            led me to add input checks and clearer warnings.
+          </dd>
+        </div>
+        <div>
+          <dt>Results</dt>
+          <dd>
+            More than 40 engineers use the AutoCAD tools. The recurring fiber drafting task now
+            takes about 30 minutes, including final checks and adjustments.
+          </dd>
+        </div>
+      </dl>
+      <figure class="comparison">
+        <figcaption>Fiber drafting · About 75% less time</figcaption>
+        <p>Manual <span>2 hours</span></p>
+        <div></div>
+        <p>Automated <span>30 minutes</span></p>
+        <div></div>
+      </figure>
+      <ul class="tags">
+        <li>C#</li>
+        <li>.NET</li>
+        <li>AutoCAD API</li>
+        <li>QGIS API</li>
+      </ul>
+    </div>
+  </dialog>
+  <dialog id="cad-demo" class="demo" aria-labelledby="cad-demo-title">
+    <header>
+      <h3 id="cad-demo-title">Engineering Automation Suite · Demo</h3>
+      <button type="button" class="close" aria-label="Close demo">×</button>
+    </header>
+    <div id="lab"></div>
+  </dialog>
 </article>

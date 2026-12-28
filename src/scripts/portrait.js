@@ -1,6 +1,5 @@
 export function initPortrait() {
-  const page = document.querySelector('.photo'),
-    i = 5
+  const page = document.querySelector('.portrait')
   const c = page.querySelector('canvas'),
     img = page.querySelector('img')
   if (!c) return
@@ -13,7 +12,7 @@ export function initPortrait() {
     active = false,
     ready = false
   const g = c.getContext('2d'),
-    n = i === 5 ? 72 : 96
+    n = 72
   function setup() {
     if (!active || !ready) return
     cancelAnimationFrame(frame)
@@ -40,8 +39,8 @@ export function initPortrait() {
         y = Math.floor(j / n),
         l = pixels[j * 4 + 1] / 255
       return [
-        i === 5 ? w * (0.17 + (0.66 * (x % 12)) / 11) : w * (0.5 + 0.48 * Math.cos(j * 17)),
-        i === 5 ? h * (0.17 + (0.66 * (y % 12)) / 11) : h * (0.5 + 0.48 * Math.sin(j * 13)),
+        w * (0.17 + (0.66 * (x % 12)) / 11),
+        h * (0.17 + (0.66 * (y % 12)) / 11),
         (w * (x + 0.5)) / n,
         (h * (y + 0.5)) / n,
         1 - l * 0.92,
@@ -52,11 +51,12 @@ export function initPortrait() {
     start = performance.now()
     img.style.opacity = 0
     c.style.opacity = 1
+    const color = getComputedStyle(page).getPropertyValue('--accent')
     function paint(t) {
       const f = (t - start) / 1950,
         q = Math.min(1, Math.max(0, (f - 0.63) / 0.37))
       g.clearRect(0, 0, w, h)
-      g.fillStyle = '#10285c'
+      g.fillStyle = color
       for (const [x, y, u, v, l, d] of dots) {
         const r = Math.min(1, Math.max(0, (f - d) * 1.85)),
           k = r * r * (3 - 2 * r),
@@ -74,9 +74,10 @@ export function initPortrait() {
   const io = new IntersectionObserver(
     ([e]) => {
       if (e.intersectionRatio >= 0.18 && !active) {
+        io.disconnect()
         active = true
         setup()
-      } else if (!e.isIntersecting) active = false
+      }
     },
     { threshold: [0, 0.18] },
   )

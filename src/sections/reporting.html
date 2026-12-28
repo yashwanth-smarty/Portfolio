@@ -1,47 +1,108 @@
-<article class="proj" id="ops">
-  <p class="tag">Workflow automation · Covers 80+ employees</p>
-  <h3>Attendance and Email Automation</h3>
-  <p class="big-p">
-    Daily attendance reports and individual notifications run on schedule across shifts.
-  </p>
-  <dl class="story">
-    <div>
-      <dt>Challenge</dt>
-      <dd>
-        Each employee’s first arrival had to be checked against their assigned shift before reports
-        could go out.
-      </dd>
+<article class="project rv" id="ops">
+  <div class="preview">
+    <div class="report-preview" aria-hidden="true">
+      <b>Attendance summary</b><small>Sample data</small>
+      <div class="report-chart"></div>
+      <span>77 on time</span><span>7 late</span>
     </div>
-    <div>
-      <dt>What I built</dt>
-      <dd>
-        I connected biometric attendance records to scheduled reports and email notifications. New
-        employees are included once their records are added.
-      </dd>
-    </div>
-    <div>
-      <dt>Result</dt>
-      <dd>The system covers 80+ employees and calculates overtime for any selected date range.</dd>
-    </div>
-  </dl>
-  <details class="lesson">
-    <summary>What I learned</summary>
-    <p>
-      A later punch can look like a new arrival. The checks need to account for earlier punches
-      before sending a late notice.
-    </p>
-  </details>
-  <p class="stack">Python · Google Apps Script</p>
-  <div id="run">
-    <div class="head">
-      <div>
-        <h4></h4>
-        <p></p>
-      </div>
-      <button type="button" class="toggle">Pause</button>
-    </div>
-    <canvas role="img"></canvas>
-    <div class="chapters"></div>
-    <p class="note">Illustrative playback with sample figures. No company data.</p>
   </div>
+  <div class="project-copy">
+    <p class="category">Workflow Automation</p>
+    <h3>Attendance &amp; Email Automation</h3>
+    <p>
+      An automated system that processes biometric attendance records, calculates overtime,
+      generates reports and sends individual email notifications.
+    </p>
+    <strong>80+ employees covered</strong>
+
+    <ul class="tags">
+      <li>Python</li>
+      <li>Google Apps Script</li>
+    </ul>
+    <div class="actions">
+      <button type="button" class="button" aria-haspopup="dialog" aria-controls="ops-details">
+        Explore Project ↗
+      </button>
+      <button
+        type="button"
+        class="button secondary"
+        aria-haspopup="dialog"
+        aria-controls="ops-demo"
+      >
+        Interactive Demo
+      </button>
+    </div>
+  </div>
+  <dialog id="ops-details" aria-labelledby="ops-title">
+    <header>
+      <h3 id="ops-title">Attendance &amp; Email Automation</h3>
+      <button type="button" class="close" aria-label="Close project">×</button>
+    </header>
+    <div class="case-study">
+      <p>
+        An automated system that processes biometric attendance records, calculates overtime,
+        generates reports and sends individual email notifications.
+      </p>
+      <dl>
+        <div>
+          <dt>The problem</dt>
+          <dd>
+            Each employee’s arrival needed to be checked against their assigned shift before reports
+            and late notices went out.
+          </dd>
+        </div>
+        <div>
+          <dt>My role</dt>
+          <dd>
+            I connected biometric attendance records to scheduled reports and email notifications
+            across shifts.
+          </dd>
+        </div>
+        <div>
+          <dt>Technical approach</dt>
+          <dd>
+            I used Python and Google Apps Script to process attendance records, compare arrival
+            times with shift starts and send individual notices.
+          </dd>
+        </div>
+        <div>
+          <dt>Design decision</dt>
+          <dd>
+            A later punch can look like a new arrival. The system checks the first punch for the
+            assigned shift before deciding whether to send a notice.
+          </dd>
+        </div>
+        <div>
+          <dt>Results</dt>
+          <dd>
+            The system covers over 80 employees, includes new employees as their records are added
+            and calculates overtime for any selected date range.
+          </dd>
+        </div>
+      </dl>
+
+      <ul class="tags">
+        <li>Python</li>
+        <li>Google Apps Script</li>
+      </ul>
+    </div>
+  </dialog>
+  <dialog id="ops-demo" class="demo" aria-labelledby="ops-demo-title">
+    <header>
+      <h3 id="ops-demo-title">Attendance &amp; Email Automation · Demo</h3>
+      <button type="button" class="close" aria-label="Close demo">×</button>
+    </header>
+    <div id="run">
+      <div class="head">
+        <div>
+          <h4></h4>
+          <p></p>
+        </div>
+        <button type="button" class="toggle">Pause</button>
+      </div>
+      <canvas role="img"></canvas>
+      <div class="chapters"></div>
+      <p class="note">Illustrative playback with sample figures.</p>
+    </div>
+  </dialog>
 </article>

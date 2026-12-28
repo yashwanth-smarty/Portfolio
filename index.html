@@ -1,58 +1,68 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Yashwanth Thota — Software Developer</title>
+    <title>Yashwanth Thota — Software Engineer</title>
     <meta
       name="description"
-      content="Software developer building full-stack applications and automation tools that people use every day."
+      content="Yashwanth Thota, a software engineer in Hyderabad building full-stack applications and automation tools, with a growing focus on AI Engineering."
     />
-    <meta property="og:title" content="Yashwanth Thota — Software Developer" />
+    <meta property="og:title" content="Yashwanth Thota — Software Engineer" />
     <meta
       property="og:description"
-      content="I turn repetitive work into software people actually use."
+      content="Full-stack applications and automation tools for engineering teams."
     />
     <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/yt.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23090d18'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23739fff'/%3E%3C/svg%3E"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="/src/styles/base.css" />
-    <link rel="stylesheet" href="/src/styles/layout.css" />
-    <link rel="stylesheet" href="/src/styles/hero.css" />
     <link rel="stylesheet" href="/src/styles/desktop.css" />
+    <link rel="stylesheet" href="/src/styles/hero.css" />
     <link rel="stylesheet" href="/src/styles/portrait.css" />
-    <link rel="stylesheet" href="/src/styles/responsive.css" />
+    <link rel="stylesheet" href="/src/styles/layout.css" />
+    <link rel="stylesheet" href="/src/styles/selected-work.css" />
     <link rel="stylesheet" href="/src/styles/tracker.css" />
     <link rel="stylesheet" href="/src/styles/cad.css" />
     <link rel="stylesheet" href="/src/styles/reporting.css" />
-    <link rel="stylesheet" href="/src/styles/method.css" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;600&display=swap"
-    />
+    <link rel="stylesheet" href="/src/styles/responsive.css" />
   </head>
-  <body>
-    <!-- section: hero -->
+  <body id="top">
+    <!-- section: icons -->
+    <!-- section: navigation -->
     <main>
-      <section class="pad paper" id="work">
+      <!-- section: hero -->
+      <!-- section: about -->
+      <!-- section: skills -->
+      <!-- section: experience -->
+      <section id="work" class="band" aria-labelledby="work-title">
         <div class="w">
-          <h2>Work</h2>
-          <!-- section: tracker -->
-          <!-- section: cad -->
-          <!-- section: reporting -->
+          <p class="eyebrow">05 — Projects</p>
+          <h2 id="work-title">Featured Work</h2>
+          <p class="intro">Applications and automation tools I’ve built for engineering teams.</p>
+          <div class="work-grid">
+            <!-- section: tracker -->
+            <!-- section: cad -->
+            <!-- section: reporting -->
+          </div>
         </div>
       </section>
-      <!-- section: method -->
-      <!-- section: about -->
+      <!-- section: achievements -->
+      <!-- section: services -->
       <!-- section: contact -->
     </main>
-    <footer>
-      <div class="w" style="display: flex; justify-content: space-between">
-        <span>© 2026 Yashwanth Thota</span><a href="#">Back to top ↑</a>
-      </div>
-    </footer>
+    <!-- section: footer -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

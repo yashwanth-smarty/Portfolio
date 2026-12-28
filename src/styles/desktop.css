@@ -31,3 +31,46 @@
     font-size: 1.7rem;
   }
 }
+
+/* Desktop hero: keep the animated name and introduction in one column. */
+@media (min-width: 821px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(33%, 380px);
+    grid-template-areas:
+      "nav   nav"
+      "name  portrait"
+      "intro portrait";
+    column-gap: clamp(32px, 5vw, 72px);
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+    padding-bottom: clamp(44px, 7svh, 70px);
+  }
+  .hero > nav.w {
+    grid-area: nav;
+    margin: 0;
+    padding-inline: 0;
+  }
+  .hero .w.in {
+    display: contents;
+  }
+  .hero .stagehero {
+    grid-area: name;
+    min-width: 0;
+    /* The name canvas reserves 20px inside each edge. */
+    margin-inline: -20px;
+    height: clamp(158px, min(25svh, 18vw), 236px);
+    margin-bottom: 12px;
+  }
+  .hero .in > div {
+    grid-area: intro;
+    min-width: 0;
+  }
+  .hero .in > .photo {
+    grid-area: portrait;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
+}
