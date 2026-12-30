@@ -71,8 +71,15 @@
   color: var(--accent);
 }
 .skills {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1.65fr 2fr 1fr;
   gap: 36px;
+}
+.skills > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
 }
 .skills > div,
 .job,
@@ -133,11 +140,26 @@
 .skills li:has([href='#postgres']) {
   --brand: light-dark(#336791, #74aedf);
 }
+.skills li:has([href='#git']) {
+  --brand: light-dark(#ce4027, #ff826b);
+}
+.skills li:has([href='#vite']) {
+  --brand: light-dark(#7541cd, #bd98ff);
+}
+.skills li:has([href='#autocad']) {
+  --brand: light-dark(#c51d36, #ff7087);
+}
+.skills li:has([href='#qgis']) {
+  --brand: light-dark(#527d14, #a8cf55);
+}
 .skills > div:nth-child(2) {
   animation-delay: 0.08s;
 }
 .skills > div:nth-child(3) {
   animation-delay: 0.16s;
+}
+.skills > div:nth-child(4) {
+  animation-delay: 0.24s;
 }
 .job {
   grid-template-columns: 1fr 2.6fr;
